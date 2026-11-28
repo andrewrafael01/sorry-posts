@@ -49,3 +49,15 @@ Media is served from raw.githubusercontent.com/andrewrafael01/sorry-posts/main/m
   It records finished files in `endcard_done.txt` next to the script and skips them on later runs.
 - `stickers.py`: 40 transparent looping GIF stickers + PNGs (480x480, white die-cut outline) in `mochi/stickers/`, for GIPHY and messaging apps.
 - Posting: 6 a day from Dec 1 (9:30, 12:00, 14:30, 17:00, 19:30, 22:00 ET), poster minimum gap 2 h.
+
+## v7: the illustrated world (Nov 27-28)
+Every Reel from Nov 29 on is a **world Reel**: Mochi and Toast inside illustrated rooms, fully animated. The white-background engines (mreel*.py) are retired for new work.
+- `world.py` + `world_rooms.py`: procedural rooms (living, living_xmas, bedroom, kitchen, entry, nook_day/snow/night/sunset/rain), each a background plus a foreground layer (couch armrests, quilt) and `SPOTS` (where cats sit: x, y, size). Rooms cache as PNGs in /tmp/claude-0/cats/mochi/world (`python3 world.py` rebuilds all).
+- `wreel.py`: the animator. beat = (caption, room, [(spec, spot), ...], sub[, {"d": seconds}]). Specs are the scenes.py vocabulary. Cats hop between spots and walk in (squash and stretch), line boil, word-by-word captions in Gaegu with *pink* accents and a cream halo, whip-pan between rooms, camera framing, weather in windows, sound effects. The last beat ends with "follow so we can send *you* one tomorrow".
+- `content_w.py` WORLD: world scripts, files 5NN_w_<name> (NN = index+1). `wconv.py`: converts old message/duo scripts (content_v6 MSG_REELS, content_v4 DUO_REELS) into the world under their original filenames.
+- `render_any.py <file stems...>`: renders any 5NN_w_ / 4NN_m_ / 3NN_d_ stem and copies mp4 + cover into mochi/reels (set MOCHI_REPO_REELS to the clone's mochi/reels).
+- `mskit.py` (series + skits) uses the v7 layout: everything inside Instagram's safe zone.
+
+**Layout rules (Instagram crops Reels to 4:5 in the feed = y 285 to 1635, and its UI covers the top ~220 px and bottom ~420 px):** captions start at y 400 (baseline), cats stand at y <= 1440, nothing important below ~1500.
+
+**What wins (Nov data):** "if someone sent you this..." and "X is..." messages addressed to one person, both cats on screen, a send line naming who to send it to. 303_d_if_sent_proud = 94.5 shares per 1,000 reach. Cat-joke skits = 10-13. The daily series = 0-9 (moved to the morning slot Nov 28). Proud is the franchise: keep making proud variants.
