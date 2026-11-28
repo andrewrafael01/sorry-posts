@@ -27,7 +27,7 @@ def actor_state(act, who, f, side):
     """-> dict(dx, dy, rot, sq, arms, mood, mouth, tail, blush) for one cat on frame f"""
     ph = f/NF; t = 2*math.pi*ph; s = -1 if side == "l" else 1
     blink = f in (17, 18)
-    st = dict(dx=0, dy=0, rot=0, sq=0, arms=(0, 0), mood="happy", mouth="smile", tail=math.sin(t*2), blush=1.0)
+    st = dict(dx=0, dy=0, rot=0, sq=0, sx=1, arms=(0, 0), mood="happy", mouth="smile", tail=math.sin(t*2), blush=1.0)
     if act == "wave":
         w = math.sin(t*3)
         st.update(rot=4*math.sin(t), arms=(0.1, 1.0+0.25*w) if who == "toast" else (1.0+0.25*w, 0.1), mouth="smile")
@@ -56,6 +56,24 @@ def actor_state(act, who, f, side):
         k = math.sin(t); st.update(sq=0.05*k, rot=4*k, mood="sleep", mouth="w", arms=(0.05, 0.05))
     elif act == "smug":
         st.update(rot=7*math.sin(t), arms=(0.4, 0.4), mood="smug", mouth="w", sq=0.04*math.sin(t*2))
+    elif act == "boogie":  # arm pumps on every beat, hop, big lean
+        b = (f*4//NF) % 2; q = (f*4 % NF)/NF*4/1.0; hop = abs(math.sin(math.pi*((f*4) % NF)/NF))
+        k = 1 if b else -1
+        st.update(dy=-55*hop, rot=16*k*(0.6+0.4*hop), dx=26*k, sq=0.14*(1-hop)-0.08*hop,
+                  arms=(1.35, 0.0) if b else (0.0, 1.35), mouth="o" if hop > 0.6 else "smile", tail=k)
+    elif act == "spin":  # twirl: width goes through zero and flips, with a hop
+        c = math.cos(t); hop = abs(math.sin(t*2))
+        st.update(sx=(1 if c >= 0 else -1)*max(0.3, abs(c)), dy=-45*hop, rot=8*math.sin(t*2), arms=(1.1, 1.1), mouth="o" if hop > 0.5 else "smile")
+    elif act == "sway_up":  # both arms high, big side to side sway
+        k = math.sin(t*2); st.update(rot=20*k, dx=40*k, arms=(1.25, 1.25), sq=0.06*abs(k), mouth="smile", tail=k)
+    elif act == "shuffle":  # side steps with a hop each step
+        k = math.sin(t*2); hop = abs(math.cos(t*2))
+        st.update(dx=70*k, dy=-35*hop, rot=-10*k, arms=(0.8+0.4*k, 0.8-0.4*k), sq=0.1*(1-hop), mouth="smile")
+    elif act == "disco":  # point up, point down, swap
+        b = (f*4//NF) % 2; st.update(arms=(1.45, 0.05) if b else (0.05, 1.45), rot=(-18 if b else 18), dx=(-20 if b else 20),
+                                     dy=-20*abs(math.sin(t*4)), mouth="o" if b else "smile", sq=0.05)
+    elif act == "bounce_hard":
+        hop = abs(math.sin(t*3)); st.update(dy=-90*hop, sq=0.2*(1-hop)**3-0.1*hop, arms=(0.4+0.8*hop, 0.4+0.8*hop), mouth="o" if hop > 0.7 else "smile", rot=8*math.sin(t*1.5))
     if blink and st["mood"] in ("happy", "dot", "sparkle"):
         st["mood"] = "sleep"
     return st
@@ -73,7 +91,7 @@ def draw_cat(cv, who, x, st, u, hat=None):
         f2 = dict(feat); f2["topY"] = Y0+(feat["top"]-anc[1])*k
         f2["face"] = (x+(fx(feat["face"])[0]-fx(anc)[0])*k, Y0+(feat["face"][1]-anc[1])*k)
         S.put_hat(lay, f2, u, hat, flip)
-    lay = G.xform(lay, st["dx"], st["dy"], st["rot"], 1, 1, (x, Y0+u*1.0))
+    lay = G.xform(lay, st["dx"], st["dy"], st["rot"], st.get("sx", 1), 1, (x, Y0+u*1.0))
     cv.alpha_composite(lay)
 
 
