@@ -144,7 +144,7 @@ def arc(img, c, ax, ay, a0, a1, th, ang=0):
 
 
 # ----------------------------------------------------------------- cat
-def cat(who="mochi", pose="sit", mood="dot", u=170, seed=1, arms="none", mouth=None, blush=1.0, tail=True, hatch=False):
+def cat(who="mochi", pose="sit", mood="dot", u=170, seed=1, arms="none", mouth=None, blush=1.0, tail=True, hatch=False, sq=0.0, tail_sw=0.0):
     """returns (RGBA image at SS scale, anchor (cx,cy), feats dict) all in SS px"""
     U = u*SS; pal = PAL[who]
     C = int(U*4.4)
@@ -158,6 +158,8 @@ def cat(who="mochi", pose="sit", mood="dot", u=170, seed=1, arms="none", mouth=N
         rx, ry = U*0.8, U*1.08
     else:
         rx, ry = U*1.0, U*0.9
+    if sq:
+        rx, ry = rx*(1+sq*0.5), ry*(1-sq)
     top = cy-ry
     body = squircle(cx, cy, rx, ry, n=2.3 if pose != "loaf" else 2.6, flare=0.07, seed=seed)
     poly(m, body)
@@ -189,9 +191,9 @@ def cat(who="mochi", pose="sit", mood="dot", u=170, seed=1, arms="none", mouth=N
             tailpts = bez((cx+rx*0.85, cy+ry*0.55), (cx+rx*1.35, cy+ry*0.9), (cx+rx*1.32, cy+ry*0.05))
         else:
             if pose == "stand":
-                tailpts = bez((cx+rx*0.8, cy+ry*0.8), (cx+rx*1.55, cy+ry*1.0), (cx+rx*1.55, cy+ry*0.25))
+                tailpts = bez((cx+rx*0.8, cy+ry*0.8), (cx+rx*1.55, cy+ry*1.0), (cx+rx*(1.55+0.2*tail_sw), cy+ry*(0.25-0.35*tail_sw)))
             else:
-                tailpts = bez((cx+rx*0.78, cy+ry*0.62), (cx+rx*1.5, cy+ry*0.85), (cx+rx*1.38, cy-ry*0.08))
+                tailpts = bez((cx+rx*0.78, cy+ry*0.62), (cx+rx*1.5, cy+ry*0.85), (cx+rx*(1.38+0.25*tail_sw), cy-ry*(0.08+0.3*tail_sw)))
         cap_line(m, tailpts, 0.21*U)
     # arms
     paws = []
@@ -199,6 +201,11 @@ def cat(who="mochi", pose="sit", mood="dot", u=170, seed=1, arms="none", mouth=N
         sh = [(cx-rx*0.78, cy-ry*0.05), (cx+rx*0.78, cy-ry*0.05)]
         for i, s in enumerate((-1, 1)):
             a = arms if arms != "wave" else ("up" if s == -1 else "down")
+            if isinstance(arms, tuple):
+                t = arms[i]  # 0 = down, 1 = straight up, can overshoot for waving
+                ex = sh[i][0]+s*(0.22+0.23*t)*U; ey = sh[i][1]+(0.45-1.15*t)*U
+                cap_line(m, bez(sh[i], (sh[i][0]+s*(0.2+0.15*t)*U, sh[i][1]+(0.2-0.35*t)*U), (ex, ey)), 0.26*U)
+                continue
             if a == "up":
                 cap_line(m, bez(sh[i], (sh[i][0]+s*0.35*U, sh[i][1]-0.15*U), (sh[i][0]+s*0.45*U, sh[i][1]-0.7*U)), 0.26*U)
             elif a == "down":
