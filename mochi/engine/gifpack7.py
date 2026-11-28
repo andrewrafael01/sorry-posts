@@ -33,7 +33,7 @@ ITEMS = [
  ("g_pspsps", [("mochi", 540, "shock", None)], "*pspsps*", "bang_pop"),
  ("g_wow", [("toast", 540, "shock", None)], "*wow*", "sparkle_twinkle"),
  ("g_merry_xmas_cheer", [("mochi", 330, "cheer", "santa"), ("toast", 750, "cheer", "santa")], "merry *christmas!*", "snow_fall"),
- ("g_xmas_love", [("mochi", 330, "lean_in", "santa"), ("toast", 750, "lean_in", "santa")], "*xmas* cuddles", "snow_fall"),
+ ("g_xmas_love", [("mochi", 330, "lean_in", "santa"), ("toast", 750, "lean_in", "santa")], "*christmas* cuddles", "snow_fall"),
 ]
 TAGS = {
  "g_yes":"yes, yay, yes please, cheer, excited, agree, of course, happy",

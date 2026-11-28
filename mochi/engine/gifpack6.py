@@ -123,7 +123,7 @@ ITEMS = [
  ("f_smug", [("toast", 540, "smug", None)], "*heh*", "sparkle_twinkle"),
  ("f_congrats_cheer", [("mochi", 330, "cheer", None), ("toast", 750, "cheer", None)], "*congrats!*", "confetti"),
  ("f_bday_jump", [("toast", 540, "jump", None)], "happy *bday!*", "confetti"),
- ("f_xmas_wave", [("mochi", 330, "wave", "santa"), ("toast", 750, "wave", "santa")], "merry *xmas!*", "snow_fall"),
+ ("f_xmas_wave", [("mochi", 330, "wave", "santa"), ("toast", 750, "wave", "santa")], "merry *christmas!*", "snow_fall"),
  ("f_xmas_dance", [("toast", 540, "dance", "santa")], "jingle *time*", "snow_fall"),
  ("f_ho_ho_cheer", [("mochi", 540, "cheer", "santa")], "ho ho *ho!*", "snow_fall"),
  ("f_nye_jump", [("mochi", 330, "jump", None), ("toast", 750, "jump", None)], "happy *2027!*", "confetti"),

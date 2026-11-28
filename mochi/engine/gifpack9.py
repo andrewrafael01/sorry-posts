@@ -29,36 +29,36 @@ def pair_state(act, f):
     blink = f in (20, 21)
     if act == "nuzzle":        # toast rubs its cheek on mochi, mochi squishes and melts
         r = math.sin(t*4); c = 0.5+0.5*abs(r)
-        o.update(dx=-30-14*abs(r), rot=-8*r, dy=-6*abs(r), mood="love", mouth="o" if abs(r) > 0.8 else "w", arms=(0.55, 0.55))
+        o.update(dx=-48-22*abs(r), rot=-8*r, dy=-6*abs(r), mood="love", mouth="o" if abs(r) > 0.8 else "w", arms=(0.55, 0.55))
         m.update(sq=0.14+0.07*c, rot=-4*c, dx=-6*c, mood="happy", blush=1.4+0.5*c)
     elif act == "cheek_squish":  # both press in on the beat, both squish
         k = ease(abs(math.sin(t*1.5))); c = k
-        m.update(dx=22*k, sq=0.14+0.1*k, rot=7*k, mood="happy", mouth="o" if k > 0.85 else "w")
-        o.update(dx=-22*k, sq=0.14+0.1*k, rot=-7*k, mood="happy", mouth="o" if k > 0.85 else "w")
+        m.update(dx=50*k, sq=0.14+0.1*k, rot=7*k, mood="happy", mouth="o" if k > 0.85 else "w")
+        o.update(dx=-50*k, sq=0.14+0.1*k, rot=-7*k, mood="happy", mouth="o" if k > 0.85 else "w")
     elif act == "rock_hug":      # pressed together, rocking side to side like one blob
         k = math.sin(t); c = 1
         for s in (m, o): s.update(rot=11*k, dx=34*k, sq=0.16+0.04*abs(math.cos(t*2)), arms=(0.6, 0.6), mood="love", mouth="w")
-        m["dx"] += 18; o["dx"] -= 18
+        m["dx"] += 42; o["dx"] -= 42
     elif act == "kiss":          # toast leans in for a peck, mochi blushes hard
         k = ease(min(1, max(0, (math.sin(t)+0.3)/1.1))); c = k
-        o.update(dx=-46*k, rot=-12*k, dy=-10*k, mood="happy", mouth="o" if k > 0.8 else "w")
+        o.update(dx=-85*k, rot=-12*k, dy=-10*k, mood="happy", mouth="o" if k > 0.8 else "w")
         m.update(rot=-5*k, sq=0.14+0.06*k, blush=1.2+0.9*k, mood="love" if k > 0.7 else "happy")
     elif act == "snuggle_sleep":  # both melted into loaves, breathing, toast resting on mochi
         b = math.sin(t); c = 1
-        m.update(pose="loaf", sq=0.06+0.04*b, mood="sleep", mouth="w", dx=20)
-        o.update(pose="loaf", sq=0.06-0.04*b, mood="sleep", mouth="w", dx=-40, dy=-50+6*b, rot=-10)
+        m.update(pose="loaf", sq=0.06+0.04*b, mood="sleep", mouth="w", dx=40)
+        o.update(pose="loaf", sq=0.06-0.04*b, mood="sleep", mouth="w", dx=-60, dy=-12+5*b, rot=-6)
     elif act == "headpat":       # mochi pats toast's head, toast bobs up and down happily
         k = abs(math.sin(t*3)); c = 0.6
-        m.update(arms=(0.2, 1.15+0.2*k), rot=6, dx=10, mood="happy")
-        o.update(dy=10*k, sq=0.14+0.08*k, mood="happy", mouth="o" if k > 0.8 else "w", rot=-4*k, dx=-18)
+        m.update(arms=(0.2, 1.15+0.2*k), rot=6, dx=40, mood="happy")
+        o.update(dy=10*k, sq=0.14+0.08*k, mood="happy", mouth="o" if k > 0.8 else "w", rot=-4*k, dx=-45)
     elif act == "boop":          # noses touch, both pop back, repeat
         k = ease(abs(math.sin(t*2))); c = k
-        m.update(dx=34*k, rot=10*k, mood="happy" if k < 0.9 else "sparkle")
-        o.update(dx=-34*k, rot=-10*k, mood="happy" if k < 0.9 else "sparkle")
+        m.update(dx=62*k, rot=10*k, mood="happy" if k < 0.9 else "sparkle")
+        o.update(dx=-62*k, rot=-10*k, mood="happy" if k < 0.9 else "sparkle")
     elif act == "bounce_hug":    # hugging and bouncing together
         hop = abs(math.sin(t*2)); c = 1
         for s in (m, o): s.update(dy=-42*hop, sq=0.2*(1-hop)**2+0.04, arms=(0.7, 0.7), mood="happy", mouth="o" if hop > 0.6 else "w")
-        m["dx"] = 18; o["dx"] = -18
+        m["dx"] = 45; o["dx"] = -45
     if blink:
         for s in (m, o):
             if s["mood"] == "sparkle": s["mood"] = "happy"
@@ -111,10 +111,10 @@ ITEMS = [
  ("i_boop_text", "boop", "*boop*", None, "hearts"),
  ("i_bounce_hug", "bounce_hug", "", None, "hearts"),
  ("i_bounce_hug_yay", "bounce_hug", "*yay!*", None, "sparkle"),
- ("i_xmas_nuzzle", "nuzzle", "merry *xmas*", "santa", "hearts"),
+ ("i_xmas_nuzzle", "nuzzle", "merry *christmas*", "santa", "hearts"),
  ("i_xmas_rock", "rock_hug", "", "santa", "snow"),
  ("i_xmas_kiss", "kiss", "*mistletoe?*", "santa", "kiss"),
- ("i_xmas_snuggle", "snuggle_sleep", "cozy *xmas*", "santa", "zzz"),
+ ("i_xmas_snuggle", "snuggle_sleep", "cozy *christmas*", "santa", "zzz"),
  ("i_miss_you_nuzzle", "nuzzle", "missed *you*", None, "hearts"),
  ("i_thank_you_squish", "cheek_squish", "thank *you*", None, "hearts"),
  ("i_sorry_hug", "rock_hug", "*sorry*", None, "hearts"),
@@ -161,8 +161,8 @@ TAGS = {
 
 
 def build(slug, act, words, hat, extra):
-    u = 205
-    mx, tx = 420, 660
+    u = 195
+    mx, tx = 345, 735
     txt = None
     if words:
         txt = Image.new("RGBA", (W, H), (0, 0, 0, 0)); soft.text(txt, words, 1140, size=118)
@@ -174,8 +174,8 @@ def build(slug, act, words, hat, extra):
         draw(cv, "mochi", mx, m, u, hat)
         draw(cv, "toast", tx, o, u, hat)
         cy = Y0-u*1.25 if act != "snuggle_sleep" else Y0-u*0.9
-        if extra in ("hearts", "snow"): heart_pops(cv, f, 540, cy, 3, 0.9)
-        elif extra == "kiss": heart_pops(cv, f, 540, cy, 2, 1.3)
+        if extra in ("hearts", "snow"): heart_pops(cv, f, 540, cy, 3, 1.25)
+        elif extra == "kiss": heart_pops(cv, f, 540, cy, 2, 1.6)
         elif extra == "zzz": G3.particles(cv, "zzz_up", f, Y0+60); heart_pops(cv, f, 480, cy, 1, 0.8)
         elif extra == "sparkle": G3.particles(cv, "sparkle_twinkle", f, Y0-40)
         if txt is not None: cv.alpha_composite(G6.text_frame(txt, f))

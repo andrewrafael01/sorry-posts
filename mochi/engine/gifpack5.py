@@ -29,7 +29,7 @@ ITEMS = [
  ("e_first_snow", "mwin:sparkle:snow", "first *snow!*", "hop", "snow_fall", "sky"),
  ("e_naughty_nice", "mt:smug,happy+santa", "naughty or *nice?*", "shake", "snow_fall", "pink"),
  ("e_wrapping", "th:gift:squint+santa", "wrapping *gifts*", "sway", "sparkle_twinkle", "mint"),
- ("e_xmas_countdown", "t:sparkle+santa", "*xmas* soon!", "jump", "snow_fall", "mint"),
+ ("e_xmas_countdown", "t:sparkle+santa", "*christmas* soon!", "jump", "snow_fall", "mint"),
  ("e_new_me", "m:sparkle", "new year *new me*", "jump", "confetti", "lilac"),
  ("e_cheers_to_us", "mt:love,love", "cheers to *us*", "pulse", "confetti", "peach"),
  ("e_love_lots", "hug:love,love", "love u *lots*", "pulse", "hearts_up", "pink"),

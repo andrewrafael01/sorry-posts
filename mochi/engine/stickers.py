@@ -17,7 +17,7 @@ STICKERS = [  # (slug, scene spec, word or "")
  ("nap_time", "t:dot:loaf", "nap time"), ("wait_what", "m:shock|bang", "wait what"), ("heh", "t:smug", "heh"),
  ("omg", "mt:shock,shock|bang", "omg"), ("hmph", "m:pout", "hmph"), ("pls", "t:pout", "pls"), ("thinking_of_u", "mthink:love:heart", "thinking of u"),
  ("a_flower", "th:flower:happy", "for you"), ("coffee", "th:mug:happy", "coffee?"), ("where_r_u", "mwin:pout:night", "where r u"),
- ("home", "tdoor:happy", "home!"), ("merry_xmas", "mt:happy,happy+santa", "merry xmas"), ("happy_holidays", "hug:love,love+santa|hearts", "happy holidays"),
+ ("home", "tdoor:happy", "home!"), ("merry_xmas", "mt:happy,happy+santa", "merry christmas"), ("happy_holidays", "hug:love,love+santa|hearts", "happy holidays"),
  ("snow_day", "mwin:happy:snow|snow", "snow day"), ("new_year", "mt:sparkle,sparkle|sparkles", "happy new year"), ("yay", "m:sparkle:stand|sparkles", "yay"),
  ("lets_go", "t:sparkle:stand|sparkles", "let's go"), ("hmm", "mt:squint,squint", "hmm"), ("dots", "mt:dot,dot", "..."), ("ty", "m:love", "ty"),
  ("ily", "t:love", "ily"), ("mine", "tbox:happy", "mine"), ("busy", "mbox:squint", "busy"), ("toast_thinking", "tb:pout:...", ""),

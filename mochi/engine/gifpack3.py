@@ -31,7 +31,7 @@ ITEMS = [
  ("c_proud_sparkle", "mt:sparkle,happy", "so *proud*", "jump", "sparkle_twinkle", "butter"),
  ("c_hi_wave", "mt:happy,happy", "*hiii*", "wave", "sparkle_twinkle", "mint"),
  ("c_snow_day", "mt:happy,happy+santa", "*snow* day", "hop", "snow_fall", "sky"),
- ("c_merry_xmas", "hug:love,love+santa", "merry *xmas*", "pulse", "snow_fall", "mint"),
+ ("c_merry_xmas", "hug:love,love+santa", "merry *christmas*", "pulse", "snow_fall", "mint"),
  ("c_new_year", "mt:sparkle,sparkle", "*2027*", "jump", "confetti", "lilac"),
  ("c_omg", "mt:shock,shock", "*omg*", "shake", "bang_pop", "peach"),
  ("c_lol", "mt:smug,happy", "*lol*", "shake", "notes_bounce", "butter"),
@@ -113,10 +113,10 @@ def particles(cv, kind, f, Y, seed=3):
             d.line((x0, y, x0-6, y+30), fill=(150, 186, 236, 255), width=7)
     elif kind == "confetti":
         cols = [(255, 128, 170), (255, 214, 90), (150, 200, 255), (170, 230, 190), (200, 170, 255)]
-        for i in range(26):
-            x0 = r.uniform(130, 950); s0 = r.uniform(0, 1); p = (ph+s0) % 1
+        for i in range(14):
+            x0 = r.uniform(160, 920); s0 = r.uniform(0, 1); p = (ph+s0) % 1
             y = Y-520+p*560; x = x0+20*math.sin(2*math.pi*(p*2+s0)); ang = 360*p*2+s0*90
-            c = Image.new("RGBA", (46, 24), cols[i % 5]+(255,))
+            c = Image.new("RGBA", (64, 30), cols[i % 5]+(255,))
             soft.put(cv, c, x, y, ang)
     elif kind == "zzz_up":
         for i in range(3):

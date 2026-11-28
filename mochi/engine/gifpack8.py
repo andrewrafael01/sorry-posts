@@ -25,7 +25,7 @@ ITEMS = [
  ("h_bday_twirl", [("toast", 540, "spin", None)], "*birthday* twirl", "confetti"),
  ("h_congrats_dance", [("mochi", 330, "boogie", None), ("toast", 750, "boogie", None)], "*congrats!!*", "confetti"),
  ("h_yay_bounce", [("toast", 540, "bounce_hard", None)], "*yaaay!*", "sparkle_twinkle"),
- ("h_xmas_boogie", [("mochi", 330, "boogie", "santa"), ("toast", 750, "boogie", "santa")], "merry *xmas!*", "snow_fall"),
+ ("h_xmas_boogie", [("mochi", 330, "boogie", "santa"), ("toast", 750, "boogie", "santa")], "merry *christmas!*", "snow_fall"),
  ("h_jingle_twirl", [("mochi", 540, "spin", "santa")], "*jingle* jingle", "snow_fall"),
  ("h_xmas_disco", [("toast", 540, "disco", "santa")], "*holiday* vibes", "snow_fall"),
  ("h_snow_dance", [("mochi", 330, "sway_up", None), ("toast", 750, "sway_up", None)], "*snow* dance", "snow_fall"),
