@@ -172,3 +172,22 @@ WORLD += [
         ("you're doing\n*great*", L, [("hug:love,love|hearts", "rug")], "send this to someone who needs a sign"),
     ]),
 ]
+
+# Dec 6 weekly review: trend "idk what to get you for christmas" + proud/december hook
+WORLD += [
+    ("xmas_list", "idk what to get you for christmas 🤍", [
+        ("idk what to get\nyou for *christmas*", "living_xmas", [("m:stare+santa", "rug_l"), ("t:stare", "rug_r")], None),
+        ("so here's what *you*\nalready gave me", "living_xmas", [("m:sparkle+santa", "couch_l"), ("t:sparkle|sparkles", "couch_r")], None),
+        ("the *good morning*\ntexts", "kitchen", [("mh:mug:happy", "floor_l"), ("t:happy", "floor_r")], None),
+        ("the \"*home safe?*\"\ntexts", "entry", [("m:love", "door_l"), ("t:love", "floor_r")], None),
+        ("the *snacks*", "kitchen", [("m:happy", "floor_l"), ("th:cookie:love", "floor_r")], "(toast wants it noted\nthat he ate them)"),
+        ("so can i just have\n*you* again this year?", "nook_snow", [("hug:love,love+santa|hearts", "seat")], "send this to your person before christmas"),
+    ]),
+    ("if_sent_december", "if someone sent you this in december 🤍", [
+        ("if someone sent\nyou *this*...", "nook_snow", [("m:stare", "seat_l"), ("t:stare", "seat_r")], None),
+        ("you did *so much*\nthis year", "nook_snow", [("m:love", "seat_l"), ("t:love", "seat_r")], None),
+        ("they want you\nto *rest* now", "bedroom", [("m:sleep:loaf", "bed"), ("t:dot", "bed2")], None),
+        ("toast is *very*\ngood at resting", "bedroom", [("m:smug", "rug_l"), ("t:sleep:loaf", "rug_r")], "(he started in march)"),
+        ("you *earned* it", "nook_snow", [("hug:love,love|hearts", "seat")], "send this to someone who needs a break"),
+    ]),
+]
