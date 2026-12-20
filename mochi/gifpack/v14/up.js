@@ -1,0 +1,11 @@
+const slug=ARGS[0]; const TAGS=(await (await fetch('https://raw.githubusercontent.com/andrewrafael01/sorry-posts/main/mochi/gifpack/v14/tags.json')).json())[slug];
+const sl=ms=>new Promise(r=>setTimeout(r,ms)); const PR=e=>e[Object.keys(e).find(k=>k.startsWith('__reactProps'))]; const setv=(el,v)=>Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,v);
+const b=await (await fetch('https://raw.githubusercontent.com/andrewrafael01/sorry-posts/main/mochi/gifpack/v14/'+slug+'.gif')).blob(); if(b.size<5000) throw 'bad file';
+const inp=[...document.querySelectorAll('input[type=file]')][1]; const dt=new DataTransfer(); dt.items.add(new File([b],slug+'.gif',{type:'image/gif'})); inp.files=dt.files; PR(inp).onInput({target:inp,currentTarget:inp,preventDefault(){},stopPropagation(){},persist(){}});
+let s; for(let i=0;i<30&&!(s=document.querySelector('input[placeholder*="source" i]'));i++) await sl(300);
+setv(s,'https://www.instagram.com/mochiandtoastworld/'); PR(s).onChange({target:s,currentTarget:s,persist(){}}); await sl(200);
+let t=document.querySelector('input[placeholder*="tag" i]'); setv(t,TAGS); PR(t).onChange({target:t,currentTarget:t,persist(){}}); await sl(200);
+t=document.querySelector('input[placeholder*="tag" i]'); PR(t).onKeyDown({key:'Enter',keyCode:13,which:13,target:t,currentTarget:t,preventDefault(){},stopPropagation(){},persist(){}}); await sl(400);
+[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='Upload to GIPHY').click();
+for(let i=0;i<60&&!document.title.includes('Sticker');i++) await sl(300);
+return slug+' -> '+location.pathname;
