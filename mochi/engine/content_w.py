@@ -333,3 +333,36 @@ WORLD += [
         ("*still* going", SUN, [("hug:love,love|hearts", "seat")], "send this to someone who got through a lot"),
     ]),
 ]
+
+# Dec 27 research: "had a bad day, maybe i should go for a walk", "not right now honey" (photo bait-and-switch),
+# "if you don't fail..." (later.com Dec 18-25), plus a proud variant for the first week back.
+WORLD += [
+    ("bad_day_walk", "had a bad day, maybe i should go for a walk 🤍", [
+        ("had a *bad* day", RAIN, [("m:cry", "seat_l"), ("t:pout", "seat_r")], None),
+        ("maybe i should go\nfor a *walk*", E, [("m:dot", "door_l"), ("t:stare", "floor_r")], None),
+        ("walked straight\nto *your* house", E, [("m:happy", "door_l"), ("t:sparkle|sparkles", "floor_r")], None),
+        ("toast's walk", K, [("th:cookie:smug", "floor")], "(it ended at the fridge)"),
+        ("bad day: *fixed*", L, [("hug:love,love|hearts", "rug")], "send this to the person who fixes your bad days"),
+    ]),
+    ("not_right_now", "you look bad in this photo... 🤍", [
+        ("you look *bad*\nin this photo", L, [("m:shock", "couch_l"), ("t:smug", "couch_r")], None),
+        ("just *kidding*", L, [("m:happy", "couch_l"), ("t:happy", "couch_r")], None),
+        ("you look good in\n*every* photo", SUN, [("m:love", "seat_l"), ("t:love|sparkles", "seat_r")], None),
+        ("toast's camera roll", K, [("t:shock", "counter"), ("m:squint", "floor_l")], "(400 photos of the fridge)"),
+        ("we'd *frame* you", SUN, [("hug:love,love|hearts", "seat")], "send this to someone who hates their photos"),
+    ]),
+    ("if_you_dont_fail", "if you don't fail, you're not trying 🤍", [
+        ("if you don't *fail*...", DAY, [("m:stare", "seat_l"), ("t:stare", "seat_r")], None),
+        ("you're not *trying*", DAY, [("m:sparkle|sparkles", "seat_l"), ("t:happy", "seat_r")], None),
+        ("you tried *new things*\nthis week", K, [("mh:mug:happy", "floor_l"), ("t:happy", "floor_r")], None),
+        ("toast tried *a salad*", K, [("th:cookie:smug", "floor")], "(he's back on cookies)"),
+        ("we're *proud* of\nthe trying", SNOW, [("hug:love,love|hearts", "seat")], "send this to someone trying something new"),
+    ]),
+    ("proud_week_one", "if someone sent you this, they're proud you made it through week one 🤍", [
+        (HOOK, B, [("m:stare", "rug_l"), ("t:stare", "rug_r")], None),
+        ("they're proud you made\nit through *week one*", B, [("m:love", "rug_l"), ("t:love", "rug_r")], None),
+        ("alarms *again*", B, [("m:sleep:loaf", "bed"), ("t:sleep:loaf", "bed2")], "(toast hit snooze 9 times)"),
+        ("emails *again*", L, [("m:dot", "couch_l"), ("t:pout", "couch_r")], None),
+        ("you *did* it", SUN, [("hug:love,love|hearts", "seat")], "send this to someone back at work this week"),
+    ]),
+]
